@@ -1,0 +1,8 @@
+.env
+.env.*
+node_modules/
+dist/
+public/*.jpg
+public/*.svg
+test/
+scripts/check-cards.js

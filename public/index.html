@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F1DF">
+  <meta name="apple-mobile-web-app-title" content="Yalda">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Yalda · Fāl-e Hāfez</title>
+  <link rel="icon" href="/fruit.webp">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.5h4l2-3h6l2 3h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0ZM14 6l5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="/"><img src="/fruit.webp" alt="" width="32" height="46">Yalda</a>
+    <button id="how" class="link">How it works</button>
+  </header>
+  <main>
+    <section id="home" class="screen">
+      <img class="art" src="/nightingales.webp" width="1020" height="548" alt="Two embroidered birds facing a pomegranate stitched with flowers.">
+      <div class="intro">
+        <h1>Fāl-e Hāfez</h1>
+        <p>Hold a question in your heart. Draw a card to read the poem and its meaning in English.</p>
+        <button class="primary" id="open"><svg><use href="#camera"/></svg>Open camera</button>
+        <div class="pair">
+          <button class="outline" data-upload><svg><use href="#photo"/></svg>Upload photo</button>
+          <button class="outline" data-search><svg><use href="#search"/></svg>Search poems</button>
+        </div>
+        <button class="link" id="sample">See a sample reading</button>
+      </div>
+    </section>
+
+    <section class="screen panel" id="scanner" hidden>
+      <h2 tabindex="-1">Frame your card</h2>
+      <p id="hint" role="status"></p>
+      <div class="viewfinder" hidden>
+        <video muted playsinline autoplay></video>
+      </div>
+      <button id="snap" class="primary" disabled><svg><use href="#camera"/></svg>Read card</button>
+      <div class="pair">
+        <button class="outline" data-upload>Upload photo</button>
+        <button class="outline" data-search>Search poems</button>
+      </div>
+      <button class="link" data-home>Back</button>
+    </section>
+    <input type="file" id="file" accept="image/*" hidden>
+    <input type="file" id="native" accept="image/*" capture="environment" hidden>
+
+    <section class="screen panel" id="card" hidden>
+      <div class="eyebrow" id="kind"></div>
+      <h2 id="title" tabindex="-1"></h2>
+      <img id="preview" alt="Your captured poetry card" hidden>
+      <p role="status" id="status"></p>
+      <div id="waiting" hidden><img src="/fruit.webp" width="42" height="61" alt=""></div>
+      <button class="primary" id="retry" hidden>Try again</button>
+      <div id="finder" hidden>
+        <div id="matches"></div>
+        <form id="lookup">
+          <label for="phrase">Search by Persian phrase</label>
+          <div class="search-row">
+            <input id="phrase" type="search" dir="rtl" lang="fa" autocomplete="off" maxlength="100" required placeholder="دانی که چیست دولت">
+            <button class="primary" aria-label="Search Ganjoor"><svg><use href="#search"/></svg></button>
+          </div>
+          <small id="searchNote" role="status"></small>
+        </form>
+        <button class="link accent" data-type><svg><use href="#edit"/></svg>Enter the full verse instead</button>
+      </div>
+      <form id="editor" hidden>
+        <label for="poem">Persian verse</label>
+        <textarea lang="fa" dir="rtl" id="poem" rows="4" maxlength="5000" required placeholder="شعر را اینجا بنویسید"></textarea>
+        <details id="commentary">
+          <summary>Printed interpretation (optional)</summary>
+          <textarea lang="fa" dir="rtl" aria-label="Printed interpretation" id="printed" rows="3" maxlength="5000"></textarea>
+        </details>
+        <button class="primary">Read this verse<svg><use href="#arrow"/></svg></button>
+      </form>
+      <article id="result" hidden>
+        <a id="source" class="accent" target="_blank" rel="noopener noreferrer" hidden></a>
+        <h3>English translation</h3>
+        <p id="translation"></p>
+        <div id="fromCard" hidden>
+          <h3>Printed interpretation · translated</h3>
+          <p id="printedTranslation"></p>
+        </div>
+        <h3 id="readingLabel"></h3>
+        <p id="reflection"></p>
+        <details>
+          <summary>Original Persian</summary>
+          <p id="original" lang="fa" dir="rtl"></p>
+          <p id="originalPrinted" lang="fa" dir="rtl"></p>
+          <button class="outline" id="correct"><svg><use href="#edit"/></svg>Edit Persian</button>
+        </details>
+      </article>
+      <div id="actions">
+        <button class="primary" id="next">Next card<svg><use href="#arrow"/></svg></button>
+        <button class="link" id="findAgain" data-search>Search poems</button>
+        <button class="link" id="retake">Retake</button>
+        <button class="link" id="manual" data-type>Type Persian</button>
+        <button class="link" data-home>Back to start</button>
+      </div>
+    </section>
+  </main>
+  <footer aria-hidden="true"></footer>
+
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <button class="close link" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <h2 id="guideTitle">How it works</h2>
+    <p>On Yalda, the longest night of the year, many Persian families turn to Hāfez’s poetry for guidance. This tradition is called Fāl-e Hāfez.</p>
+    <p><strong>Make a wish.</strong> Hold a question in your heart and draw a card from your deck.</p>
+    <p><strong>Find your poem.</strong> Take a photo in soft light or search for a few Persian words from one line. Compare the opening couplet and tap the matching poem to translate it.</p>
+    <p>Ganjoor’s numbering and verse order can differ from your deck. You can also enter the full verse yourself.</p>
+    <p><strong>Share the reading.</strong> Read the English aloud. A printed interpretation is translated separately from the AI’s reflection.</p>
+    <small>Phrase searches use the reader’s copy of Ganjoor. Selected photos and text submitted for translation go to OpenAI. This app doesn’t save photos.</small>
+  </dialog>
+  <dialog id="unlock" aria-labelledby="unlockTitle">
+    <button class="close link" aria-label="Cancel"><svg><use href="#close"/></svg></button>
+    <h2 id="unlockTitle">Private reading</h2>
+    <form id="access">
+      <label for="code">Enter your private reading code.</label>
+      <input id="code" inputmode="numeric" type="password" pattern="[0-9]{8,12}" minlength="8" maxlength="12" required autocomplete="off">
+      <button class="primary">Continue</button>
+    </form>
+  </dialog>
+</body>
+</html>

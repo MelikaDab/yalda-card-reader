@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Yalda · Fāl-e Hāfez",
+  "short_name": "Yalda",
+  "description": "Find a poem by Hāfez and read its meaning in English.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8F1DF",
+  "theme_color": "#F8F1DF",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
